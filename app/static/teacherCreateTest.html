@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Создать тест</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <script src="/static/config.js"></script>
+    <script src="/static/js/access.js" defer></script>
+    <script src="/static/js/createTest.js" defer></script>
+</head>
+<body>
+<div class="container" id="createTestDiv">
+    <h2>Создать новый тест</h2>
+        <input type="text" id="newTestName" placeholder="Название теста">
+        <input type="number" id="newMaxScore" placeholder="Максимальные баллы">
+
+        <input type="number" id="newTimeLimit" placeholder="Лимит времени (мин)">
+        <input type="number" id="newAttempts" placeholder="Количество попыток">
+    <div class="dashboard-buttons">
+        <button onclick="createTest()">Создать</button>
+        <button onclick="backToTeacherDashboard()" style="background-color: gray; margin-top: 10px;">Назад</button>
+    </div>
+</div>
+</body>
+</html>

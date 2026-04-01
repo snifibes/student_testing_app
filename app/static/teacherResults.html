@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Результаты студентов</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <script src="/static/config.js"></script>
+    <script src="/static/js/teacherResults.js" defer></script>
+</head>
+
+<body>
+<div class="container">
+    <h2>Результаты студентов</h2>
+
+    <button class="btn-secondary" onclick="goBack()">Назад</button>
+
+    <h3>Тест</h3>
+    <select id="resultsTestSelect"></select>
+
+    <h3 style="margin-top:20px;">Группа</h3>
+    <select id="resultsGroupSelect"></select>
+
+    <button class="btn-primary" style="margin-top:20px;" onclick="loadBestResults()">
+        Показать результаты
+    </button>
+
+    <div id="resultsList" class="scroll-list" style="margin-top:25px; max-height:60vh;"></div>
+</div>
+
+<div id="attemptModal" class="modal-overlay">
+    <div class="modal-window">
+        <span class="modal-close" onclick="closeAttemptModal()">×</span>
+
+        <h3 id="attemptStudentName"></h3>
+
+        <label>Попытка:</label>
+        <select id="attemptSelect" onchange="selectAttemptChange()"></select>
+
+        <div id="attemptDetails" style="margin-top: 15px;"></div>
+    </div>
+</div>
+</body>
+</html>

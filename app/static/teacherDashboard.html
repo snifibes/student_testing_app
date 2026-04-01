@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Панель преподавателя</title>
+
+    <link rel="stylesheet" href="/static/css/main.css">
+    <script src="/static/config.js"></script>
+    <script src="/static/js/access.js" defer></script>
+    <script src="/static/js/teacherDashboard.js" defer></script>
+</head>
+
+<body>
+    <div class="container" id="teacherDashboard">
+        <h2 id="teacherName"></h2>
+
+        <div class="dashboard-buttons">
+            <button onclick="showTeacherTests()">Тесты</button>
+            <button onclick="showTeacherResults()" style="margin-top: 10px">Результаты студентов </button>
+            <button class="btn-secondary" onclick="logout()" style="margin-top: 10px;">Выход</button>
+        </div>
+    </div>
+</body>
+</html>

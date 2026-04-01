@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Панель студента</title>
+
+    <link rel="stylesheet" href="/static/css/main.css">
+    <script src="/static/config.js"></script>
+    <script src="/static/js/access.js" defer></script>
+    <script src="/static/js/studentTests.js" defer></script>
+</head>
+<body>
+<div class="container hidden" id="studentTestsWindow">
+
+    <h2 style="text-align:center; margin-top:0;">Мои тесты</h2>
+
+    <button onclick="backToStudentDashboard()" style="margin-bottom:15px;">
+        Назад
+    </button>
+
+    <div id="assignedTestsList"></div>
+</div>
+</body>
+</html>

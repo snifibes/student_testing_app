@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Редактирование теста</title>
+
+    <link rel="stylesheet" href="/static/css/main.css">
+    <script src="/static/config.js"></script>
+    <script src="/static/js/access.js" defer></script>
+    <script src="/static/js/teacherEditTest.js" defer></script>
+
+    <style>
+        body {
+            background: #f7f7f7;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .questions-list .question-item {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .questions-list .question-item:hover {
+            background: #f0f0f0;
+        }
+
+        .question-selected {
+            border-color: #0077ff !important;
+            background: #e6f1ff !important;
+        }
+
+        .flex {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ff4e4e;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #dedede;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #questionEditor {
+            transition: opacity 0.3s ease;
+        }
+
+        .question-row {
+            display: grid;
+            grid-template-columns: 10px minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            margin-bottom: 6px;
+        }
+
+        .q-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+        .q-index {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .q-actions button {
+            padding: 4px 8px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        .editor-answer-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 6px 8px;
+            margin-bottom: 6px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+
+        .editor-answer-row input[type="text"] {
+            flex: 1;
+            height: 32px;
+            padding: 0 10px;
+            font-size: 16px;
+            margin-top: 14px;
+        }
+
+        .editor-answer-row input[type="radio"],
+        .editor-answer-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 14px;
+        }
+
+        .editor-answer-row button {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+    @media (max-width: 768px) {
+        .page-grid {
+            grid-template-columns: 1fr;
+        }
+        .card {
+            padding: 16px;
+        }
+        .flex {
+            flex-wrap: wrap;
+        }
+        .editor-answer-row {
+            flex-wrap: nowrap;
+        }
+        .btn {
+            font-size: 15px;
+            padding: 10px;
+        }
+    }
+    </style>
+</head>
+<body>
+
+<div class="page-grid">
+
+    <!-- Левая панель — список вопросов -->
+    <div class="card">
+        <h2 id="testTitle">Тест</h2>
+
+        <input id="editTestName" placeholder="Название">
+        <input id="editMaxScore" type="number" placeholder="Макс баллы">
+        <input id="editTimeLimit" type="number" placeholder="Время (мин)">
+        <input id="editAttempts" type="number" placeholder="Попыток">
+        <button id="saveTestBtn" class="btn btn-primary">Сохранить параметры теста</button>
+
+        <h3 style="margin-top: 20px;">Вопросы</h3>
+
+        <div id="questionsContainer" class="questions-list"></div>
+
+        <button id="addQuestionBtn" class="btn btn-primary" style="margin-top: 10px; width: 100%;">
+            Добавить вопрос
+        </button>
+
+        <button onclick="window.location.href='/teacher/tests'" class="btn btn-secondary" style="margin-top: 10px; width: 100%;">Назад</button>
+    </div>
+
+
+    <!-- Правая панель — редактор вопроса -->
+    <div class="card hidden" id="questionEditor">
+        <h3>Редактор вопроса</h3>
+
+        <input type="hidden" id="qEditorId">
+
+        <label>Текст вопроса</label>
+        <input id="qEditorDesc" type="text" style="width:100%;">
+
+        <div class="flex" style="margin-top: 10px;">
+            <label>Сложность:</label>
+            <input id="qEditorWeight" type="number" min="1" step="1" style="width:80px;">
+        </div>
+        <label>Тип:</label>
+        <select id="qEditorType">
+            <option value="single">Один верный</option>
+            <option value="multiple">Несколько верных</option>
+                <option value="text">Ввод текста</option>
+        </select>
+        <h4 style="margin-top: 15px;">Варианты ответа</h4>
+
+        <div id="answerOptionsContainer"></div>
+
+        <button onclick="addAnswerField()" class="btn btn-secondary" style="margin-top:5px;">
+            ➕ Добавить вариант
+        </button>
+
+        <br><br>
+
+        <div class="flex">
+            <button onclick="saveQuestion()" class="btn btn-primary" style="flex:1;">Сохранить вопрос</button>
+            <button onclick="closeQuestionEditor()" class="btn btn-danger" style="flex:1;">Отмена</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

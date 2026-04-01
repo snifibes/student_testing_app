@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Панель админа</title>
+<link rel="stylesheet" href="/static/css/main.css">
+<script src="/static/config.js"></script>
+<script src="/static/js/access.js" defer></script>
+<script src="/static/js/admin.js" defer></script>
+<style>
+body { background: #f7f7f7; font-family: Arial, sans-serif; }
+.container { max-width: 1200px; margin: auto; padding: 20px; }
+h2 { margin-bottom: 20px; }
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.nav-tabs button { padding: 10px 15px; cursor: pointer; border: 1px solid #ccc; border-radius: 5px; background: #eee; }
+.nav-tabs button.active { background: #007bff; color: white; border-color: #007bff; }
+.table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.table th, .table td { padding: 8px 12px; border: 1px solid #ccc; text-align: left; }
+.btn { padding: 6px 10px; border-radius: 5px; cursor: pointer; border: none; }
+.btn-primary { background: #007bff; color: white; }
+.btn-danger { background: #ff4e4e; color: white; }
+.form-inline { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.form-inline input, .form-inline select { padding: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Админ-панель</h2>
+
+    <div class="nav-tabs">
+        <button class="active" data-tab="users">Пользователи</button>
+        <button data-tab="groups">Группы</button>
+        <button data-tab="departments">Кафедры</button>
+    </div>
+
+    <div id="tab-content">
+        <!-- Users -->
+        <div class="tab-pane" id="users-pane">
+            <div class="form-inline">
+                <input type="text" id="newUserLogin" placeholder="Логин">
+                <input type="text" id="newUserName" placeholder="Имя">
+                <input type="password" id="newUserPassword" placeholder="Пароль">
+                <select id="newUserRole">
+                    <option value="student">Студент</option>
+                    <option value="teacher">Преподаватель</option>
+                    <option value="admin">Админ</option>
+                </select>
+                <select id="newUserGroup"></select>
+                <select id="newUserDepartment"></select>
+                <button class="btn btn-primary" id="createUserBtn">Создать</button>
+            </div>
+            <table class="table" id="usersTable">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Логин</th><th>Имя</th><th>Роль</th><th>Группа</th><th>Кафедра</th><th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Groups -->
+        <div class="tab-pane hidden" id="groups-pane">
+            <div class="form-inline">
+                <input type="text" id="newGroupName" placeholder="Название группы">
+                <select id="newGroupDepartment"></select>
+                <button class="btn btn-primary" id="createGroupBtn">Создать группу</button>
+            </div>
+            <table class="table" id="groupsTable">
+                <thead>
+                    <tr><th>ID</th><th>Название</th><th>Кафедра</th><th>Действия</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Departments -->
+        <div class="tab-pane hidden" id="departments-pane">
+            <div class="form-inline">
+                <input type="text" id="newDepartmentName" placeholder="Название кафедры">
+                <button class="btn btn-primary" id="createDepartmentBtn">Создать кафедру</button>
+            </div>
+            <table class="table" id="departmentsTable">
+                <thead>
+                    <tr><th>ID</th><th>Название</th><th>Действия</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

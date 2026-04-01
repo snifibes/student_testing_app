@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Прохождение теста</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <script src="/static/config.js"></script>
+    <script src="/static/js/access.js" defer></script>
+    <script src="/static/js/passTest.js" defer></script>
+</head>
+<body>
+<div class="container wide-container" id="testPassingWindow">
+    <h2 id="testTitle"></h2>
+    <div id="testTimer" style="font-size:18px;margin-bottom:10px;color:red;"></div>
+    <div id="questionNumber" style="font-size:20px;margin-bottom:10px;"></div>
+    <div id="questionTextPass" style="font-size:22px;margin-bottom:20px;"></div>
+    <div id="answersContainer"></div>
+
+    <div class="nav-buttons" style="display:flex; gap:10px; margin-top:20px;">
+        <button class="btn-secondary" id="btnPrevQuestion" onclick="prevPassingQuestion()">Предыдущий</button>
+        <button class="btn-primary" id="btnNextQuestion" onclick="nextPassingQuestion()">Следующий</button>
+    </div>
+</div>
+</body>
+</html>
